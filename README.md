@@ -1,0 +1,2 @@
+# proj_0bc-atelier---full-stack-e-commerce-platform-for-modern-clothing
+A full-stack e-commerce application built with Django and Tailwind CSS for a modern, high-end clothing brand. The platform features a minimalist editorial frontend with large imagery, a masonry product grid, and AJAX-powered cart functionality, backed by a robust inventory management system with per-size stock tracking, automated stock decrement on
