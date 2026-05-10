@@ -149,8 +149,11 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+!.env.example
 .envrc
 .venv
+.venv/
 env/
 venv/
 ENV/
@@ -216,3 +219,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Django media and static files
+media/
+staticfiles/
+collected_static/
+
+# Node
+node_modules/
+
+# Claude CLI task files
+arvad_task_files/

@@ -1,0 +1,39 @@
+{
+  "files_created": [
+    "pyproject.toml",
+    "setup.cfg",
+    "requirements.txt",
+    ".env.example",
+    "atelier/__init__.py",
+    "atelier/settings/__init__.py",
+    "atelier/settings/base.py",
+    "atelier/settings/development.py",
+    "atelier/settings/staging.py"
+  ],
+  "files_modified": [
+    ".gitignore"
+  ],
+  "decisions": [
+    {
+      "what": "Added .env.*, !.env.example, media/, staticfiles/, collected_static/, and node_modules/ to .gitignore",
+      "why": "Spec required these patterns; existing file already covered most Python/Django ignores but was missing these Django-specific and Node-specific entries"
+    },
+    {
+      "what": "In atelier/settings/base.py, used django-redis when REDIS_URL is set, otherwise fell back to LocMemCache",
+      "why": "Spec explicitly required django-redis backend with fallback to LocMemCache"
+    },
+    {
+      "what": "In development.py and staging.py, imported env (and BASE_DIR for development) explicitly from .base in addition to the wildcard import",
+      "why": "Wildcard imports do not always expose names that begin with non-underscore but lack __all__; explicit re-import guarantees env and BASE_DIR are available for env.list/env.bool/path operations"
+    },
+    {
+      "what": "Replaced the dev LOGGING block entirely instead of mutating it",
+      "why": "Spec said to override LOGGING to set 'atelier' level to DEBUG; full replacement is the simplest, most explicit override"
+    }
+  ],
+  "tools_used": [
+    "Read",
+    "Edit",
+    "Write"
+  ]
+}
